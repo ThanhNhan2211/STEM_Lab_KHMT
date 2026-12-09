@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mã QR — Giải Mã Bộ Não Máy Tính (KHMT NTTU)</title>
+  <link rel="icon" type="image/png" href="assets/logo_khoa_cntt.png">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #0b1526;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 16px;
+    }
+    .qr-card {
+      background: #ffffff;
+      color: #0f172a;
+      width: min(100%, 420px);
+      border-radius: 22px;
+      padding: 24px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 3px solid #38bdf8;
+    }
+    .logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .logos img {
+      height: 36px;
+      width: auto;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      color: #002b55;
+      font-weight: 800;
+    }
+    .sub {
+      margin: 0 0 16px;
+      font-size: 0.86rem;
+      color: #475569;
+      font-weight: 600;
+    }
+    .qr-box {
+      display: inline-block;
+      padding: 12px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+    }
+    #qr-canvas {
+      display: block;
+      width: 240px;
+      height: 240px;
+      image-rendering: pixelated;
+    }
+    .url-pill {
+      margin-top: 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #002b55;
+      font-family: Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      word-break: break-all;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-cyan { background: #38bdf8; color: #031526; }
+    .btn-gold { background: #f59e0b; color: #1f1300; }
+    .btn-outline { background: #152540; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.3); }
+    @media print {
+      body { background: #ffffff; }
+      .actions { display: none; }
+      .qr-card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="qr-card">
+    <div class="logos">
+      <img src="assets/logo_nttu.svg" alt="NTTU">
+      <img src="assets/logo_khoa_cntt.png" alt="Khoa CNTT">
+    </div>
+    <h1>GIẢI MÃ BỘ NÃO MÁY TÍNH</h1>
+    <p class="sub">Quét mã QR để trải nghiệm ngay trên điện thoại!</p>
+    <div class="qr-box">
+      <canvas id="qr-canvas" width="240" height="240"></canvas>
+    </div>
+    <div class="url-pill" id="qr-url-text">https://thanhnhan2211.github.io/STEM_Lab_KHMT/</div>
+  </div>
+
+  <div class="actions">
+    <button type="button" id="btn-download-qr" class="btn btn-cyan">⬇️ Tải ảnh QR (PNG)</button>
+    <button type="button" onclick="window.print()" class="btn btn-gold">🖨️ In thẻ QR</button>
+    <a href="index.html" class="btn btn-outline">← Quay lại Web Lab</a>
+  </div>
+
+  <script src="js/qr.js"></script>
+  <script>
+    (function () {
+      var targetUrl = "https://thanhnhan2211.github.io/STEM_Lab_KHMT/";
+      var canvas = document.getElementById("qr-canvas");
+      if (window.StemQR && typeof window.StemQR.generateMatrix === "function") {
+        var matrix = window.StemQR.generateMatrix(targetUrl);
+        var n = matrix.length;
+        var quiet = 3;
+        var total = n + quiet * 2;
+        var scale = Math.floor(320 / total);
+        var size = total * scale;
+        canvas.width = size;
+        canvas.height = size;
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = "#002b55";
+        for (var r = 0; r < n; r++) {
+          for (var c = 0; c < n; c++) {
+            if (matrix[r][c]) {
+              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+      }
+      document.getElementById("btn-download-qr").addEventListener("click", function () {
+        var a = document.createElement("a");
+        a.download = "QR_STEM_Lab_KHMT.png";
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -139,8 +139,36 @@
         global.localStorage.setItem(STORAGE_FORM_KEY, nextUrl);
       } catch (e) {}
       syncFormUi(true);
-      formAdminMsg.style.color = "#6ee7b7";
-      formAdminMsg.textContent = "Đã áp dụng ngay trên máy này! Để mọi điện thoại khác cũng nhận, bấm 'Tải config.js cho GitHub'.";
+
+      if (cfg.REMOTE_CONFIG_URL && typeof global.fetch === "function") {
+        formAdminMsg.style.color = "#7dd3fc";
+        formAdminMsg.textContent = "Đang đồng bộ link lên đám mây cho toàn trang web...";
+        global.fetch(cfg.REMOTE_CONFIG_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            password: cfg.ADMIN_PASSWORD || "cntt",
+            formUrl: nextUrl
+          })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res && res.ok) {
+              formAdminMsg.style.color = "#6ee7b7";
+              formAdminMsg.textContent = "✅ Đã cập nhật toàn cầu! Mọi điện thoại mở web đều sẽ dùng link mới này.";
+            } else {
+              formAdminMsg.style.color = "#fda4af";
+              formAdminMsg.textContent = "Đã lưu trên máy này, nhưng đồng bộ đám mây báo lỗi: " + ((res && res.error) || "Không rõ");
+            }
+          })
+          .catch(function () {
+            formAdminMsg.style.color = "#fcd34d";
+            formAdminMsg.textContent = "Đã lưu trên máy này! Không kết nối được máy chủ đồng bộ đám mây.";
+          });
+      } else {
+        formAdminMsg.style.color = "#6ee7b7";
+        formAdminMsg.textContent = "Đã áp dụng trên máy này! Để mọi điện thoại khác tự nhận, hãy dán URL Google Apps Script vào REMOTE_CONFIG_URL (config.js) hoặc bấm 'Tải config.js cho GitHub'.";
+      }
     });
 
     btnResetFormUrl.addEventListener("click", function () {

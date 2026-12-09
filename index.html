@@ -36,8 +36,9 @@
       </nav>
 
       <div class="header-tools">
-        <button type="button" id="btn-fullscreen" class="tool-btn" title="Toàn màn hình">⛶</button>
+        <button type="button" id="btn-form" class="tool-btn tool-btn-cyan">📝 Đăng ký tư vấn</button>
         <button type="button" id="btn-career" class="tool-btn tool-btn-gold">🎓 Ngành KHMT</button>
+        <button type="button" id="btn-fullscreen" class="tool-btn" title="Toàn màn hình">⛶</button>
       </div>
     </div>
   </header>
@@ -141,6 +142,52 @@
     </div>
   </div>
 
+  <!-- MODAL ĐĂNG KÝ TƯ VẤN (GOOGLE FORM) -->
+  <div id="form-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="form-modal-title" hidden>
+    <div class="modal-box modal-box-form">
+      <div class="modal-head">
+        <div>
+          <span class="badge badge-cyan">THÔNG TIN TƯ VẤN &amp; NHẬN QUÀ STEM</span>
+          <h2 id="form-modal-title">📝 Đăng ký Tư vấn Ngành CNTT — NTTU</h2>
+        </div>
+        <div class="lab-controls">
+          <a id="btn-open-form-newtab" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">↗ Mở tab mới</a>
+          <button type="button" id="btn-close-form" class="btn btn-outline btn-sm">✕ Đóng</button>
+        </div>
+      </div>
+
+      <div class="form-iframe-wrap">
+        <iframe id="form-iframe" title="Biểu mẫu đăng ký tư vấn" loading="lazy"></iframe>
+      </div>
+
+      <div class="form-admin-bar">
+        <button type="button" id="btn-toggle-form-admin" class="btn btn-outline btn-sm">⚙️ Đổi link Form (GV)</button>
+        <span id="form-current-status" style="font-size:0.78rem;color:#94a3b8;"></span>
+      </div>
+
+      <div id="form-admin-drawer" class="form-admin-drawer" hidden>
+        <div id="form-admin-auth" class="lab-controls">
+          <input type="password" id="form-admin-pass" class="form-ctrl-input" placeholder="Nhập mật khẩu GV...">
+          <button type="button" id="btn-unlock-form-admin" class="btn btn-cyan btn-sm">Mở khóa</button>
+          <span id="form-admin-auth-msg" style="font-size:0.8rem;color:#fda4af;"></span>
+        </div>
+        <div id="form-admin-panel" hidden>
+          <label for="form-url-input" style="display:block;font-size:0.82rem;font-weight:700;color:#7dd3fc;margin-bottom:6px;">
+            Dán link Google Form mới (ví dụ: https://docs.google.com/forms/d/e/.../viewform):
+          </label>
+          <div class="lab-controls" style="margin-bottom:8px;">
+            <input type="url" id="form-url-input" class="form-ctrl-input" style="flex:1;min-width:220px;" placeholder="https://docs.google.com/forms/...">
+            <button type="button" id="btn-save-form-local" class="btn btn-cyan btn-sm">💾 Áp dụng ngay</button>
+            <button type="button" id="btn-download-config" class="btn btn-emerald btn-sm">⬇️ Tải config.js cho GitHub</button>
+            <button type="button" id="btn-reset-form-url" class="btn btn-outline btn-sm">↩️ Mặc định</button>
+          </div>
+          <div id="form-admin-msg" style="font-size:0.8rem;color:#6ee7b7;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="config.js"></script>
   <script defer src="js/sound.js"></script>
   <script defer src="js/algo_path.js"></script>
   <script defer src="js/algo_binary.js"></script>

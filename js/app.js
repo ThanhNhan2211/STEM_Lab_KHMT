@@ -26,6 +26,152 @@
     const btnCloseCareer = document.getElementById("btn-close-career");
     const btnCloseCareer2 = document.getElementById("btn-close-career-2");
 
+    // Form tư vấn & cấu hình link Form
+    const STORAGE_FORM_KEY = "stem_lab_khmt_form_url";
+    const btnForm = document.getElementById("btn-form");
+    const formModal = document.getElementById("form-modal");
+    const btnCloseForm = document.getElementById("btn-close-form");
+    const btnOpenFormNewtab = document.getElementById("btn-open-form-newtab");
+    const formIframe = document.getElementById("form-iframe");
+    const formCurrentStatus = document.getElementById("form-current-status");
+    const btnToggleFormAdmin = document.getElementById("btn-toggle-form-admin");
+    const formAdminDrawer = document.getElementById("form-admin-drawer");
+    const formAdminAuth = document.getElementById("form-admin-auth");
+    const formAdminPass = document.getElementById("form-admin-pass");
+    const btnUnlockFormAdmin = document.getElementById("btn-unlock-form-admin");
+    const formAdminAuthMsg = document.getElementById("form-admin-auth-msg");
+    const formAdminPanel = document.getElementById("form-admin-panel");
+    const formUrlInput = document.getElementById("form-url-input");
+    const btnSaveFormLocal = document.getElementById("btn-save-form-local");
+    const btnDownloadConfig = document.getElementById("btn-download-config");
+    const btnResetFormUrl = document.getElementById("btn-reset-form-url");
+    const formAdminMsg = document.getElementById("form-admin-msg");
+
+    const cfg = global.LAB_CONFIG || {};
+    let currentFormUrl = (function () {
+      try {
+        return global.localStorage.getItem(STORAGE_FORM_KEY) || cfg.FORM_URL || "";
+      } catch (e) {
+        return cfg.FORM_URL || "";
+      }
+    })();
+
+    function toEmbedUrl(rawUrl) {
+      if (!rawUrl) return "";
+      if (rawUrl.indexOf("docs.google.com/forms") !== -1 && rawUrl.indexOf("embedded=true") === -1) {
+        return rawUrl + (rawUrl.indexOf("?") === -1 ? "?embedded=true" : "&embedded=true");
+      }
+      return rawUrl;
+    }
+
+    function syncFormUi(loadFrame) {
+      btnOpenFormNewtab.href = currentFormUrl || "#";
+      formUrlInput.value = currentFormUrl || "";
+      const isOverride = (function () {
+        try {
+          return Boolean(global.localStorage.getItem(STORAGE_FORM_KEY));
+        } catch (e) {
+          return false;
+        }
+      })();
+      formCurrentStatus.textContent = isOverride ? "Đang dùng link tạm trên máy này" : "Đang dùng link mặc định (config.js)";
+      if (loadFrame && currentFormUrl) {
+        formIframe.src = toEmbedUrl(currentFormUrl);
+      }
+    }
+
+    // Tùy chọn PA2: nếu có REMOTE_CONFIG_URL trong config.js, tự đồng bộ link mới nhất
+    if (cfg.REMOTE_CONFIG_URL && typeof global.fetch === "function") {
+      global.fetch(cfg.REMOTE_CONFIG_URL, { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && data.formUrl) {
+            currentFormUrl = data.formUrl;
+            syncFormUi(!formModal.hidden);
+          }
+        })
+        .catch(function () {});
+    }
+
+    function openFormModal() {
+      syncFormUi(true);
+      formModal.hidden = false;
+    }
+    function closeFormModal() {
+      formModal.hidden = true;
+    }
+
+    btnForm.addEventListener("click", openFormModal);
+    btnCloseForm.addEventListener("click", closeFormModal);
+    formModal.addEventListener("click", function (e) {
+      if (e.target === formModal) closeFormModal();
+    });
+
+    btnToggleFormAdmin.addEventListener("click", function () {
+      formAdminDrawer.hidden = !formAdminDrawer.hidden;
+    });
+
+    function unlockFormAdmin() {
+      const expected = cfg.ADMIN_PASSWORD || "cntt";
+      if (formAdminPass.value.trim() === expected) {
+        formAdminAuth.hidden = true;
+        formAdminPanel.hidden = false;
+        formAdminAuthMsg.textContent = "";
+      } else {
+        formAdminAuthMsg.textContent = "Sai mật khẩu!";
+      }
+    }
+
+    btnUnlockFormAdmin.addEventListener("click", unlockFormAdmin);
+    formAdminPass.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") unlockFormAdmin();
+    });
+
+    btnSaveFormLocal.addEventListener("click", function () {
+      const nextUrl = formUrlInput.value.trim();
+      if (!nextUrl || nextUrl.indexOf("http") !== 0) {
+        formAdminMsg.style.color = "#fda4af";
+        formAdminMsg.textContent = "Vui lòng dán link hợp lệ bắt đầu bằng https://";
+        return;
+      }
+      currentFormUrl = nextUrl;
+      try {
+        global.localStorage.setItem(STORAGE_FORM_KEY, nextUrl);
+      } catch (e) {}
+      syncFormUi(true);
+      formAdminMsg.style.color = "#6ee7b7";
+      formAdminMsg.textContent = "Đã áp dụng ngay trên máy này! Để mọi điện thoại khác cũng nhận, bấm 'Tải config.js cho GitHub'.";
+    });
+
+    btnResetFormUrl.addEventListener("click", function () {
+      try {
+        global.localStorage.removeItem(STORAGE_FORM_KEY);
+      } catch (e) {}
+      currentFormUrl = cfg.FORM_URL || "";
+      syncFormUi(true);
+      formAdminMsg.style.color = "#fcd34d";
+      formAdminMsg.textContent = "Đã khôi phục về link mặc định trong config.js.";
+    });
+
+    btnDownloadConfig.addEventListener("click", function () {
+      const nextUrl = formUrlInput.value.trim() || currentFormUrl;
+      const content = [
+        "window.LAB_CONFIG = {",
+        '  FORM_URL: ' + JSON.stringify(nextUrl) + ",",
+        '  ADMIN_PASSWORD: ' + JSON.stringify(cfg.ADMIN_PASSWORD || "cntt") + ",",
+        '  REMOTE_CONFIG_URL: ' + JSON.stringify(cfg.REMOTE_CONFIG_URL || ""),
+        "};"
+      ].join("\n");
+      const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "config.js";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      formAdminMsg.style.color = "#6ee7b7";
+      formAdminMsg.textContent = "Đã tải file config.js mới! Thay file này trên GitHub để cập nhật cho tất cả người dùng.";
+    });
+
     function activateModule(modKey) {
       if (state.activeModule && state.activeModule !== modKey) {
         const prevMod = CSLab.Modules[state.activeModule];
@@ -122,8 +268,9 @@
       if (e.target === careerModal) closeCareer();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !careerModal.hidden) {
-        closeCareer();
+      if (e.key === "Escape") {
+        if (!careerModal.hidden) closeCareer();
+        if (!formModal.hidden) closeFormModal();
       }
     });
 

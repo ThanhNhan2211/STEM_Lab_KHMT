@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bộ 6 Poster A4 — Bộ môn Khoa học Máy tính (NTTU)</title>
+  <link rel="icon" type="image/png" href="assets/logo_khoa_cntt.png">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    /* Thanh điều khiển trên màn hình (ẩn khi in A4) */
+    .print-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 21, 38, 0.96);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: #152540;
+      color: #e2e8f0;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { border-color: #38bdf8; color: #ffffff; }
+    .btn-cyan { background: #38bdf8; color: #031526; border-color: #38bdf8; }
+    .btn-gold { background: #f59e0b; color: #1f1300; border-color: #f59e0b; }
+
+    .url-input {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #0b1526;
+      color: #ffffff;
+      font-family: Consolas, monospace;
+      font-size: 0.82rem;
+      width: 310px;
+      max-width: 100%;
+    }
+
+    .posters-container {
+      padding: 24px 12px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    /* Khung chuẩn A4: 210mm x 297mm */
+    .poster-a4 {
+      width: 210mm;
+      height: 297mm;
+      background: linear-gradient(165deg, #071324 0%, #0d2242 52%, #08172e 100%);
+      color: #f8fafc;
+      position: relative;
+      overflow: hidden;
+      padding: 14mm 15mm 13mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .poster-a4:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .poster-a4::before {
+      content: "";
+      position: absolute;
+      top: -60mm;
+      right: -50mm;
+      width: 150mm;
+      height: 150mm;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--poster-glow, rgba(56, 189, 248, 0.22)), transparent 68%);
+      pointer-events: none;
+    }
+
+    .poster-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10mm;
+      padding-bottom: 5mm;
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .poster-logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-pill {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 4px 8px;
+      height: 13mm;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-pill img {
+      height: 10mm;
+      width: auto;
+      display: block;
+    }
+
+    .dept-box {
+      text-align: right;
+    }
+
+    .dept-label {
+      font-size: 9.5pt;
+      color: #94a3b8;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .dept-name {
+      font-size: 13pt;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-top: 1mm;
+    }
+
+    .dept-school {
+      font-size: 9.5pt;
+      color: #cbd5e1;
+      margin-top: 0.5mm;
+    }
+
+    .poster-hero {
+      position: relative;
+      z-index: 2;
+      margin-top: 6mm;
+    }
+
+    .cat-pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 10.5pt;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: var(--pill-bg, rgba(56, 189, 248, 0.18));
+      color: var(--pill-fg, #7dd3fc);
+      border: 1px solid var(--pill-bd, rgba(56, 189, 248, 0.45));
+    }
+
+    .poster-title {
+      margin: 4mm 0 2.5mm;
+      font-size: 29pt;
+      line-height: 1.15;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .poster-tagline {
+      margin: 0;
+      font-size: 13.5pt;
+      color: #bae6fd;
+      font-weight: 600;
+    }
+
+    .poster-section {
+      position: relative;
+      z-index: 2;
+      background: rgba(16, 34, 64, 0.88);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 5.5mm 6.5mm;
+      margin-top: 5mm;
+    }
+
+    .section-head {
+      font-size: 12.5pt;
+      font-weight: 800;
+      color: #fcd34d;
+      margin: 0 0 3mm;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .intro-text {
+      margin: 0;
+      font-size: 11.8pt;
+      line-height: 1.52;
+      color: #e2e8f0;
+    }
+
+    .real-world-box {
+      margin-top: 3.5mm;
+      padding: 3mm 4.5mm;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border-left: 4px solid #38bdf8;
+      font-size: 11pt;
+      color: #e0f2fe;
+    }
+
+    .steps-list {
+      display: grid;
+      gap: 3.5mm;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 4mm;
+      background: rgba(7, 19, 36, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 3.2mm 4.5mm;
+    }
+
+    .step-num {
+      flex: 0 0 auto;
+      width: 8.5mm;
+      height: 8.5mm;
+      border-radius: 50%;
+      background: var(--pill-fg, #38bdf8);
+      color: #031526;
+      font-weight: 900;
+      font-size: 12pt;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-body strong {
+      display: block;
+      font-size: 11.5pt;
+      color: #ffffff;
+      margin-bottom: 0.8mm;
+    }
+
+    .step-body span {
+      font-size: 10.6pt;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .poster-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 5.5mm;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 4.5mm 6mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6mm;
+      border: 2px solid var(--pill-fg, #38bdf8);
+    }
+
+    .footer-info h3 {
+      margin: 0 0 1.5mm;
+      font-size: 14pt;
+      font-weight: 900;
+      color: #002b55;
+    }
+
+    .footer-info p {
+      margin: 0 0 2.5mm;
+      font-size: 10.5pt;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    .footer-url {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #002b55;
+      font-family: Consolas, monospace;
+      font-size: 9.2pt;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      word-break: break-all;
+    }
+
+    .qr-slot {
+      flex: 0 0 auto;
+      padding: 5px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      line-height: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .print-toolbar {
+        display: none !important;
+      }
+      .posters-container {
+        padding: 0;
+        gap: 0;
+      }
+      .poster-a4 {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-toolbar">
+    <div class="toolbar-group">
+      <strong style="color:#38bdf8;">🖨️ Bộ 6 Poster A4 — STEM KHMT</strong>
+      <select id="poster-filter" class="btn">
+        <option value="all">Hiển thị tất cả (6 Poster)</option>
+        <option value="sys">Nhóm Hệ thống Máy tính (3 Poster)</option>
+        <option value="algo">Nhóm Trò chơi Thuật toán (3 Poster)</option>
+        <option value="0">1. X-Quang CPU &amp; Cổng Logic</option>
+        <option value="1">2. Từ 0 &amp; 1 Đến Ảnh &amp; Màu</option>
+        <option value="2">3. Quầy Trà Sữa Đa Nhiệm (OS)</option>
+        <option value="3">4. Đua Tìm Đường (A* vs BFS)</option>
+        <option value="4">5. 100 Rương Kho Báu (Binary Search)</option>
+        <option value="5">6. Đấu Trường Sắp Xếp (Sorting)</option>
+      </select>
+    </div>
+
+    <div class="toolbar-group">
+      <label for="qr-url-input" style="font-size:0.82rem;color:#94a3b8;">Link QR:</label>
+      <input type="url" id="qr-url-input" class="url-input" value="https://thanhnhan2211.github.io/STEM_Lab_KHMT/">
+      <button type="button" id="btn-refresh-qr" class="btn">🔄 Cập nhật QR</button>
+      <button type="button" onclick="window.print()" class="btn btn-cyan">🖨️ In / Lưu PDF A4</button>
+      <a href="index.html" class="btn btn-gold">← Mở Web Lab</a>
+    </div>
+  </div>
+
+  <main id="posters-container" class="posters-container"></main>
+
+  <script src="js/qr.js"></script>
+  <script>
+    (function () {
+      var POSTERS = [
+        {
+          group: "sys",
+          category: "MÔ PHỎNG HỆ THỐNG MÁY TÍNH • SẢN PHẨM 01",
+          title: "⚡ X-Quang CPU & Phòng Thí Nghiệm Cổng Logic",
+          tagline: "Nhìn xuyên vào “bộ não” điện thoại và laptop xem một phép tính chạy thế nào!",
+          glow: "rgba(139, 92, 246, 0.25)",
+          pillBg: "rgba(139, 92, 246, 0.2)",
+          pillFg: "#c4b5fd",
+          pillBd: "rgba(139, 92, 246, 0.5)",
+          intro: "Mỗi khi em bấm một phím hay tung chiêu trong game, hàng tỷ công tắc logic siêu nhỏ (Transistor) bên trong CPU bật/tắt liên tục để tính toán. Mô phỏng cho phép em tua chậm dòng dữ liệu chạy qua Input → RAM → System Bus → CPU (CU/ALU) → Màn hình.",
+          realWorld: "Ứng dụng ngành KHMT: Thiết kế vi mạch, chip xử lý AI, lập trình hệ thống nhúng và tối ưu hiệu năng phần cứng.",
+          steps: [
+            { title: "Chọn tình huống hoặc nhập phép tính", desc: "Chọn nhanh ví dụ như Sát thương game (3+5), Điểm thi (8+2) hoặc tự chọn 2 số bất kỳ." },
+            { title: "Bấm “Chạy” hoặc “Từng bước”", desc: "Quan sát đường mũi tên phát sáng đưa dữ liệu từ Bàn phím qua RAM, Bus vào xưởng tính ALU của CPU." },
+            { title: "Thử tab “Cổng Logic”", desc: "Gạt công tắc 0/1 trên các mạch AND, OR, XOR, NOT và mạch cộng 1-bit để giải thử thách mở khóa." }
+          ]
+        },
+        {
+          group: "sys",
+          category: "MÔ PHỎNG HỆ THỐNG MÁY TÍNH • SẢN PHẨM 02",
+          title: "💡 Từ 0 & 1 Đến Ảnh, Tên Em & 16 Triệu Màu",
+          tagline: "Khám phá bí mật: Máy tính chỉ biết số 0 và 1 nhưng tạo ra cả thế giới số!",
+          glow: "rgba(56, 189, 248, 0.25)",
+          pillBg: "rgba(56, 189, 248, 0.18)",
+          pillFg: "#38bdf8",
+          pillBd: "rgba(56, 189, 248, 0.5)",
+          intro: "Máy tính không hiểu chữ A, màu đỏ hay bức ảnh selfie — nó chỉ hiểu công tắc Tắt (0) và Bật (1). Trải nghiệm giúp em tự tay bật/tắt từng bit để vẽ ảnh Pixel Art, xem tên mình dưới dạng bóng đèn LED ASCII và pha hơn 16,7 triệu màu từ 24 bit RGB.",
+          realWorld: "Ứng dụng ngành KHMT: Xử lý ảnh, đồ họa máy tính, nén video 4K, mã hóa và truyền dữ liệu trên Internet.",
+          steps: [
+            { title: "Vẽ Pixel Art bằng 0 & 1", desc: "Chạm vào lưới 8×8 để bật/tắt bit hoặc chọn mẫu Quái vật Game, Tên lửa, Trái tim và đổi màu đèn LED." },
+            { title: "Biến tên em thành dãy đèn LED", desc: "Chuyển sang mục ASCII, gõ tên mình rồi bấm trực tiếp vào từng bóng LED 0/1 để thấy chữ cái biến đổi." },
+            { title: "Pha màu Filter 24-bit", desc: "Kéo 3 thanh Đỏ – Lục – Lam hoặc bật tắt từng bit trọng số để tạo ra màu sắc yêu thích." }
+          ]
+        },
+        {
+          group: "sys",
+          category: "MÔ PHỎNG HỆ THỐNG MÁY TÍNH • SẢN PHẨM 03",
+          title: "🧋 Quầy Trà Sữa Đa Nhiệm (Hệ Điều Hành)",
+          tagline: "Tại sao chỉ có 1 nhân CPU mà vừa nghe nhạc, vừa chơi game, vừa nhắn tin mượt?",
+          glow: "rgba(244, 63, 94, 0.24)",
+          pillBg: "rgba(244, 63, 94, 0.18)",
+          pillFg: "#fda4af",
+          pillBd: "rgba(244, 63, 94, 0.5)",
+          intro: "CPU giống như một đầu bếp duy nhất phục vụ nhiều bàn cùng lúc bằng cơ chế chia lát cắt thời gian (Round-Robin). Khi kéo thanh tốc độ xung nhịp từ chậm lên nhanh, em sẽ tự chứng kiến cách Hệ điều hành tạo ra “ảo giác đa nhiệm” siêu mượt.",
+          realWorld: "Ứng dụng ngành KHMT: Xây dựng nhân Hệ điều hành (Windows, Linux, Android), lập trình đa luồng và hệ thống Cloud chịu tải cao.",
+          steps: [
+            { title: "Quan sát ở chế độ tua chậm (2 Hz)", desc: "Thấy rõ khi đầu bếp CPU phục vụ Nghe Spotify thì Chơi Game và Nhắn tin phải đứng chờ lượt." },
+            { title: "Kéo thanh tốc độ lên 45 Hz", desc: "Chứng kiến CPU đảo lượt cực nhanh khiến cả 3 ứng dụng cùng chạy mượt mà như song song." },
+            { title: "Bật thêm tác vụ nặng “Xuất Clip TikTok”", desc: "Quan sát dải thời gian Gantt bên dưới chia sẻ thêm lát cắt CPU cho ứng dụng thứ 4." }
+          ]
+        },
+        {
+          group: "algo",
+          category: "TRÒ CHƠI THUẬT TOÁN • SẢN PHẨM 04",
+          title: "🧭 Đua Tìm Đường Giải Cứu (A* vs BFS)",
+          tagline: "Đặt chướng ngại vật, tạo kẹt xe và xem AI tìm đường thông minh nhất!",
+          glow: "rgba(16, 185, 129, 0.24)",
+          pillBg: "rgba(16, 185, 129, 0.18)",
+          pillFg: "#6ee7b7",
+          pillBd: "rgba(16, 185, 129, 0.5)",
+          intro: "Làm sao Google Maps hay Grab biết né đoạn đường kẹt xe và tìm lộ trình ngắn nhất chỉ trong tích tắc? Trò chơi cho phép em so sánh trực tiếp thuật toán loang đều (BFS / Dijkstra) với thuật toán có định hướng (A* - A Star) trên cùng bản đồ.",
+          realWorld: "Ứng dụng ngành KHMT: Bản đồ số Google Maps, điều phối tài xế công nghệ, robot tự hành và AI dẫn đường trong Game.",
+          steps: [
+            { title: "Thiết kế bản đồ của riêng em", desc: "Dùng công cụ vẽ Tường chắn, vùng Kẹt xe (x4 chi phí) hoặc chọn nhanh bản đồ mẫu Bẫy chữ U, Mê cung." },
+            { title: "Bấm “Bắt đầu chạy” để đua song song", desc: "Quan sát số ô quét và tổng chi phí: A* luôn hướng thẳng về đích nên tiết kiệm công sức vượt trội." },
+            { title: "Thử chế độ “Em tự vẽ đường đấu A*”", desc: "Kéo ngón tay vẽ đường đi từ 🤖 đến 🎯 rồi so sánh xem đường của em có tối ưu bằng máy không." }
+          ]
+        },
+        {
+          group: "algo",
+          category: "TRÒ CHƠI THUẬT TOÁN • SẢN PHẨM 05",
+          title: "💎 Mở Khóa 100 Rương Kho Báu Trong 7 Lượt",
+          tagline: "Thử thách trí tuệ: Dùng 7 chiếc chìa khóa tìm đúng 1 rương trong 100 rương!",
+          glow: "rgba(245, 158, 11, 0.24)",
+          pillBg: "rgba(245, 158, 11, 0.18)",
+          pillFg: "#fcd34d",
+          pillBd: "rgba(245, 158, 11, 0.5)",
+          intro: "Nếu đoán mò từng rương, em có thể mất tới 100 lượt mới thấy kho báu. Nhưng với thuật toán Tìm kiếm nhị phân (Binary Search) — mỗi lần chọn đúng rương chính giữa để loại 50% số rương sai — em chắc chắn thắng 100% chỉ trong tối đa 7 lượt!",
+          realWorld: "Ứng dụng ngành KHMT: Cách Google, Facebook, YouTube tìm đúng 1 dữ liệu trong hàng tỷ người dùng chỉ mất 0,01 giây.",
+          steps: [
+            { title: "Mở thử 1 rương bất kỳ", desc: "Đọc gợi ý kho báu nằm ở số LỚN HƠN hay NHỎ HƠN để thu hẹp vùng khả nghi." },
+            { title: "Bật nút “Chiến thuật Chia Đôi”", desc: "Hệ thống sẽ tô vàng chiếc rương chính giữa — bấm theo gợi ý để cảm nhận tốc độ loại trừ 50% mỗi bước." },
+            { title: "Xem “Máy tự giải”", desc: "Nếu muốn xem máy biểu diễn, bấm Xem Máy Tự Giải để theo dõi chiến thuật chuẩn xác từng lượt." }
+          ]
+        },
+        {
+          group: "algo",
+          category: "TRÒ CHƠI THUẬT TOÁN • SẢN PHẨM 06",
+          title: "📊 Đấu Trường Sắp Xếp Siêu Tốc (Sorting)",
+          tagline: "Bubble Sort vs Quick Sort — Sức mạnh của tư duy “Chia để trị”!",
+          glow: "rgba(56, 189, 248, 0.24)",
+          pillBg: "rgba(56, 189, 248, 0.18)",
+          pillFg: "#7dd3fc",
+          pillBd: "rgba(56, 189, 248, 0.5)",
+          intro: "Cùng một dãy số lộn xộn, tại sao có cách sắp xếp mất hàng trăm phép tính còn cách khác chỉ vài chục bước? Trò chơi mô phỏng cuộc đua trực tiếp giữa Bubble Sort (so từng cặp kề nhau) và Quick Sort (chia nhỏ để xử lý siêu tốc).",
+          realWorld: "Ứng dụng ngành KHMT: Cách Shopee, Lazada, TikTok sắp xếp hàng triệu sản phẩm theo giá, lượt thích theo thời gian thực.",
+          steps: [
+            { title: "Bấm “Bắt đầu đua”", desc: "Theo dõi bộ đếm Số phép so sánh & Số lần đổi chỗ để xem Quick Sort bỏ xa Bubble Sort như thế nào." },
+            { title: "Thử “Xáo trộn mới” & chỉnh tốc độ", desc: "Thay đổi dữ liệu ngẫu nhiên để kiểm chứng thuật toán nào luôn về đích trước." },
+            { title: "Chuyển sang “Tự tay sắp xếp (8 thanh)”", desc: "Chạm chọn 2 thanh để đổi chỗ từ thấp đến cao và so tài số lượt đổi của em với Quick Sort." }
+          ]
+        }
+      ];
+
+      var container = document.getElementById("posters-container");
+      var filterEl = document.getElementById("poster-filter");
+      var urlInput = document.getElementById("qr-url-input");
+
+      function renderPosters() {
+        var filterVal = filterEl.value;
+        var qrUrl = (urlInput.value || "").trim() || "https://thanhnhan2211.github.io/STEM_Lab_KHMT/";
+
+        var list = POSTERS.filter(function (p, idx) {
+          if (filterVal === "all") return true;
+          if (filterVal === "sys" || filterVal === "algo") return p.group === filterVal;
+          return String(idx) === filterVal;
+        });
+
+        container.innerHTML = list.map(function (p, i) {
+          var stepsHtml = p.steps.map(function (st, sIdx) {
+            return (
+              '<div class="step-item">' +
+              '  <div class="step-num">' + (sIdx + 1) + "</div>" +
+              '  <div class="step-body">' +
+              "    <strong>" + st.title + "</strong>" +
+              "    <span>" + st.desc + "</span>" +
+              "  </div>" +
+              "</div>"
+            );
+          }).join("");
+
+          return [
+            '<article class="poster-a4" style="--poster-glow:' + p.glow + ";--pill-bg:" + p.pillBg + ";--pill-fg:" + p.pillFg + ";--pill-bd:" + p.pillBd + ';">',
+            '  <div>',
+            '    <header class="poster-top">',
+            '      <div class="poster-logos">',
+            '        <span class="logo-pill"><img src="assets/logo_nttu.svg" alt="NTTU"></span>',
+            '        <span class="logo-pill"><img src="assets/logo_khoa_cntt.png" alt="Khoa CNTT"></span>',
+            '      </div>',
+            '      <div class="dept-box">',
+            '        <div class="dept-label">Bộ môn phụ trách</div>',
+            '        <div class="dept-name">KHOA HỌC MÁY TÍNH (KHMT)</div>',
+            '        <div class="dept-school">Khoa Công nghệ Thông tin • ĐH Nguyễn Tất Thành</div>',
+            '      </div>',
+            '    </header>',
+            '    <section class="poster-hero">',
+            '      <span class="cat-pill">' + p.category + "</span>",
+            '      <h1 class="poster-title">' + p.title + "</h1>",
+            '      <p class="poster-tagline">' + p.tagline + "</p>",
+            '    </section>',
+            '    <section class="poster-section">',
+            '      <h2 class="section-head">🔍 GIỚI THIỆU SẢN PHẨM</h2>',
+            '      <p class="intro-text">' + p.intro + "</p>",
+            '      <div class="real-world-box">💡 <strong>' + p.realWorld + "</strong></div>",
+            '    </section>',
+            '    <section class="poster-section">',
+            '      <h2 class="section-head">🕹️ HƯỚNG DẪN TRẢI NGHIỆM NHANH</h2>',
+            '      <div class="steps-list">' + stepsHtml + "</div>",
+            '    </section>',
+            '  </div>',
+            '  <footer class="poster-footer">',
+            '    <div class="footer-info">',
+            '      <h3>📱 QUÉT MÃ QR ĐỂ TRẢI NGHIỆM NGAY!</h3>',
+            '      <p>Mở camera điện thoại hoặc Zalo để quét mã và tương tác trực tiếp cùng sản phẩm STEM của Bộ môn Khoa học Máy tính.</p>',
+            '      <span class="footer-url">' + qrUrl + "</span>",
+            '    </div>',
+            '    <div class="qr-slot" id="poster-qr-' + i + '"></div>',
+            '  </footer>',
+            '</article>'
+          ].join("");
+        }).join("");
+
+        list.forEach(function (_, i) {
+          var slot = document.getElementById("poster-qr-" + i);
+          if (slot && window.StemQR && typeof window.StemQR.renderToContainer === "function") {
+            window.StemQR.renderToContainer(slot, qrUrl, 128, "#002b55", "#ffffff");
+          }
+        });
+      }
+
+      filterEl.addEventListener("change", renderPosters);
+      document.getElementById("btn-refresh-qr").addEventListener("click", renderPosters);
+      renderPosters();
+    })();
+  </script>
+</body>
+</html>

@@ -12,6 +12,6 @@ window.LAB_CONFIG = {
   // Mật khẩu mở khóa mục đổi link Form dành cho Giảng viên
   ADMIN_PASSWORD: "cntt",
 
-  // (Tùy chọn PA2) URL API đồng bộ link Form từ xa nếu có triển khai Worker/KV
-  REMOTE_CONFIG_URL: ""
+  // (Tùy chọn PA2) URL API đồng bộ link Form từ xa
+  REMOTE_CONFIG_URL: "https://script.google.com/macros/s/AKfycbyBaQxxDD_Js_wJv4MQGB80LcHdsEdvXuxNy4tce1VheJUfKZPReHQmVrpLsEjLeLU/exec"
 };

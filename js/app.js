@@ -43,8 +43,6 @@
     const formAdminPanel = document.getElementById("form-admin-panel");
     const formUrlInput = document.getElementById("form-url-input");
     const btnSaveFormLocal = document.getElementById("btn-save-form-local");
-    const btnDownloadConfig = document.getElementById("btn-download-config");
-    const btnResetFormUrl = document.getElementById("btn-reset-form-url");
     const formAdminMsg = document.getElementById("form-admin-msg");
 
     const cfg = global.LAB_CONFIG || {};
@@ -167,37 +165,8 @@
           });
       } else {
         formAdminMsg.style.color = "#6ee7b7";
-        formAdminMsg.textContent = "Đã áp dụng trên máy này! Để mọi điện thoại khác tự nhận, hãy dán URL Google Apps Script vào REMOTE_CONFIG_URL (config.js) hoặc bấm 'Tải config.js cho GitHub'.";
+        formAdminMsg.textContent = "Đã áp dụng trên máy này!";
       }
-    });
-
-    btnResetFormUrl.addEventListener("click", function () {
-      try {
-        global.localStorage.removeItem(STORAGE_FORM_KEY);
-      } catch (e) {}
-      currentFormUrl = cfg.FORM_URL || "";
-      syncFormUi(true);
-      formAdminMsg.style.color = "#fcd34d";
-      formAdminMsg.textContent = "Đã khôi phục về link mặc định trong config.js.";
-    });
-
-    btnDownloadConfig.addEventListener("click", function () {
-      const nextUrl = formUrlInput.value.trim() || currentFormUrl;
-      const content = [
-        "window.LAB_CONFIG = {",
-        '  FORM_URL: ' + JSON.stringify(nextUrl) + ",",
-        '  ADMIN_PASSWORD: ' + JSON.stringify(cfg.ADMIN_PASSWORD || "cntt") + ",",
-        '  REMOTE_CONFIG_URL: ' + JSON.stringify(cfg.REMOTE_CONFIG_URL || ""),
-        "};"
-      ].join("\n");
-      const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "config.js";
-      a.click();
-      URL.revokeObjectURL(a.href);
-      formAdminMsg.style.color = "#6ee7b7";
-      formAdminMsg.textContent = "Đã tải file config.js mới! Thay file này trên GitHub để cập nhật cho tất cả người dùng.";
     });
 
     function activateModule(modKey) {

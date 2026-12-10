@@ -228,54 +228,60 @@
       background: #ffffff;
       border: 2.5px solid #002b55;
       border-radius: 16px;
-      padding: 4mm 5mm;
-      margin-top: 3.5mm;
+      padding: 3mm 4.5mm;
+      margin-top: 2.6mm;
       box-shadow: 4px 4px 0 #002b55;
     }
 
     .section-head {
-      font-size: 15pt;
+      font-size: 14.5pt;
       font-weight: 900;
       color: #002b55;
-      margin: 0 0 2.5mm;
+      margin: 0 0 1.8mm;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .intro-text {
-      margin: 0;
-      font-size: 15pt;
-      line-height: 1.38;
-      color: #1e293b;
-      font-weight: 600;
+    .visual-diagram {
+      width: 100%;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 2mm;
+    }
+
+    .visual-diagram svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     .real-world-box {
-      margin-top: 3mm;
-      padding: 2.8mm 4mm;
+      margin-top: 2.2mm;
+      padding: 2.2mm 3.5mm;
       border-radius: 10px;
       background: var(--pop-soft, #e0f2fe);
       border: 2px dashed #002b55;
-      font-size: 13.5pt;
-      line-height: 1.3;
+      font-size: 13pt;
+      line-height: 1.28;
       color: #002b55;
       font-weight: 800;
     }
 
     .steps-list {
       display: grid;
-      gap: 2.8mm;
+      gap: 2mm;
     }
 
     .step-item {
       display: flex;
       align-items: center;
-      gap: 3.5mm;
+      gap: 3mm;
       background: #f8fafc;
       border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 2.8mm 3.8mm;
+      border-radius: 11px;
+      padding: 2mm 3.2mm;
     }
 
     .step-num {
@@ -434,8 +440,31 @@
           ctaBadge: "🔥 CHƠI LÀ MÊ — KHÔNG CẦN CODE!",
           ctaTitle: "📱 QUÉT LIỀN — SOI NÃO CPU NGAY!",
           ctaDesc: "Mở Camera/Zalo quét phát chơi luôn nha! 👉",
-          intro: "Soi tận mắt dòng dữ liệu 0/1 chạy xuyên qua RAM, đường Bus và xưởng tính ALU chỉ trong chớp mắt.",
-          realWorld: "🚀 Ứng dụng: Chip điện thoại • Vi mạch AI • Robot nhúng",
+          introSvg: [
+            '<svg viewBox="0 0 680 132" xmlns="http://www.w3.org/2000/svg">',
+            '  <rect x="6" y="18" width="128" height="96" rx="14" fill="#fef3c7" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="70" y="45" text-anchor="middle" fill="#002b55" font-size="14" font-weight="900">⌨️ INPUT</text>',
+            '  <text x="70" y="78" text-anchor="middle" fill="#002b55" font-size="24" font-weight="900" font-family="Consolas,monospace">3 + 5</text>',
+            '  <text x="70" y="102" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">Bàn phím</text>',
+            '  <path d="M 138 66 L 166 66" stroke="#002b55" stroke-width="4" stroke-linecap="round"/><polygon points="164,58 178,66 164,74" fill="#002b55"/>',
+            '  <rect x="180" y="18" width="136" height="96" rx="14" fill="#e0f2fe" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="248" y="45" text-anchor="middle" fill="#002b55" font-size="14" font-weight="900">🧠 RAM</text>',
+            '  <text x="248" y="74" text-anchor="middle" fill="#0369a1" font-size="15" font-weight="900" font-family="Consolas,monospace">0011 | 0101</text>',
+            '  <text x="248" y="102" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">Lưu tạm 0/1</text>',
+            '  <path d="M 320 66 L 348 66" stroke="#002b55" stroke-width="4" stroke-linecap="round"/><polygon points="346,58 360,66 346,74" fill="#002b55"/>',
+            '  <rect x="362" y="12" width="152" height="108" rx="14" fill="#f3e8ff" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="438" y="38" text-anchor="middle" fill="#002b55" font-size="15" font-weight="900">⚡ NÃO CPU</text>',
+            '  <rect x="376" y="48" width="124" height="30" rx="8" fill="#ffffff" stroke="#002b55" stroke-width="2"/>',
+            '  <text x="438" y="68" text-anchor="middle" fill="#6d28d9" font-size="13" font-weight="900">CU + ALU</text>',
+            '  <text x="438" y="104" text-anchor="middle" fill="#002b55" font-size="16" font-weight="900" font-family="Consolas,monospace">3 + 5 = 8</text>',
+            '  <path d="M 518 66 L 546 66" stroke="#002b55" stroke-width="4" stroke-linecap="round"/><polygon points="544,58 558,66 544,74" fill="#002b55"/>',
+            '  <rect x="560" y="18" width="114" height="96" rx="14" fill="#d1fae5" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="617" y="45" text-anchor="middle" fill="#002b55" font-size="14" font-weight="900">🖥️ OUTPUT</text>',
+            '  <text x="617" y="84" text-anchor="middle" fill="#065f46" font-size="30" font-weight="900" font-family="Consolas,monospace">8</text>',
+            '  <text x="617" y="104" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">Màn hình</text>',
+            '</svg>'
+          ].join(""),
+          realWorld: "Ứng dụng: Chip điện thoại • Vi mạch AI • Robot nhúng",
           steps: [
             "Chọn kèo tính toán (🎮 3+5, 💯 8+2, 🧋 15-6)",
             "Bấm ▶ Chạy để xem mũi tên dữ liệu phát sáng",
@@ -453,8 +482,31 @@
           ctaBadge: "⚡ FLEX TÀI VẼ PIXEL!",
           ctaTitle: "📱 QUÉT NGAY — MIX MÀU 0 & 1!",
           ctaDesc: "Vẽ Pixel Art & biến tên mình thành đèn LED cực slay! 👉",
-          intro: "Tự tay bật/tắt công tắc 0 và 1 để vẽ tranh Pixel Art, hóa thân thành đèn LED và pha màu 24-bit.",
-          realWorld: "🚀 Ứng dụng: Đồ họa Game • Filter TikTok • Video 4K",
+          introSvg: [
+            '<svg viewBox="0 0 680 132" xmlns="http://www.w3.org/2000/svg">',
+            '  <rect x="8" y="14" width="190" height="104" rx="14" fill="#e0f2fe" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="103" y="38" text-anchor="middle" fill="#002b55" font-size="14" font-weight="900">1. Lưới Bit 0/1</text>',
+            '  <text x="103" y="64" text-anchor="middle" fill="#0369a1" font-size="17" font-weight="900" font-family="Consolas,monospace">01100110</text>',
+            '  <text x="103" y="85" text-anchor="middle" fill="#0369a1" font-size="17" font-weight="900" font-family="Consolas,monospace">11111111</text>',
+            '  <text x="103" y="106" text-anchor="middle" fill="#002b55" font-size="14" font-weight="900">➔ ❤️ Ảnh Pixel</text>',
+            '  <rect x="218" y="14" width="218" height="104" rx="14" fill="#fef3c7" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="327" y="38" text-anchor="middle" fill="#002b55" font-size="14" font-weight="900">2. Đèn LED Tên Em</text>',
+            '  <circle cx="255" cy="68" r="10" fill="#94a3b8" stroke="#002b55" stroke-width="2"/>',
+            '  <circle cx="283" cy="68" r="10" fill="#facc15" stroke="#002b55" stroke-width="2"/>',
+            '  <circle cx="311" cy="68" r="10" fill="#94a3b8" stroke="#002b55" stroke-width="2"/>',
+            '  <circle cx="339" cy="68" r="10" fill="#94a3b8" stroke="#002b55" stroke-width="2"/>',
+            '  <circle cx="367" cy="68" r="10" fill="#facc15" stroke="#002b55" stroke-width="2"/>',
+            '  <circle cx="395" cy="68" r="10" fill="#facc15" stroke="#002b55" stroke-width="2"/>',
+            '  <text x="327" y="104" text-anchor="middle" fill="#002b55" font-size="15" font-weight="900" font-family="Consolas,monospace">01001110 = "N"</text>',
+            '  <rect x="456" y="14" width="216" height="104" rx="14" fill="#ffe4e6" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="564" y="38" text-anchor="middle" fill="#002b55" font-size="14" font-weight="900">3. Pha 16,7M Màu</text>',
+            '  <circle cx="515" cy="68" r="16" fill="#fb7185" stroke="#002b55" stroke-width="2"/>',
+            '  <circle cx="564" cy="68" r="16" fill="#34d399" stroke="#002b55" stroke-width="2"/>',
+            '  <circle cx="613" cy="68" r="16" fill="#38bdf8" stroke="#002b55" stroke-width="2"/>',
+            '  <text x="564" y="106" text-anchor="middle" fill="#002b55" font-size="14" font-weight="900">R + G + B (24-bit)</text>',
+            '</svg>'
+          ].join(""),
+          realWorld: "Ứng dụng: Đồ họa Game • Filter TikTok • Video 4K",
           steps: [
             "Chạm lưới 8×8 vẽ Quái vật Game, Tên lửa, Trái tim",
             "Gõ tên em để bật sáng dãy đèn LED ASCII",
@@ -472,8 +524,31 @@
           ctaBadge: "🧋 THỬ LÀM ĐẦU BẾP CPU!",
           ctaTitle: "📱 QUÉT LIỀN — KÉO TỐC ĐỘ MAX!",
           ctaDesc: "Bắt quả tang CPU 'chạy show' 4 app cùng lúc! 👉",
-          intro: "Kéo thanh xung nhịp để chứng kiến 1 nhân CPU đảo tay chia lượt cực nhanh cho cả 4 ứng dụng.",
-          realWorld: "🚀 Ứng dụng: Nhân Windows, iOS, Android & Cloud",
+          introSvg: [
+            '<svg viewBox="0 0 680 132" xmlns="http://www.w3.org/2000/svg">',
+            '  <circle cx="110" cy="66" r="50" fill="#ffe4e6" stroke="#002b55" stroke-width="3.5"/>',
+            '  <text x="110" y="58" text-anchor="middle" font-size="28">👨‍🍳</text>',
+            '  <text x="110" y="84" text-anchor="middle" fill="#002b55" font-size="13" font-weight="900">1 NHÂN CPU</text>',
+            '  <path d="M 164 46 L 235 28" stroke="#002b55" stroke-width="3.5" stroke-dasharray="6 4"/>',
+            '  <path d="M 166 66 L 235 66" stroke="#002b55" stroke-width="3.5" stroke-dasharray="6 4"/>',
+            '  <path d="M 164 86 L 235 104" stroke="#002b55" stroke-width="3.5" stroke-dasharray="6 4"/>',
+            '  <rect x="240" y="10" width="165" height="32" rx="10" fill="#e0f2fe" stroke="#002b55" stroke-width="2.5"/>',
+            '  <text x="322" y="31" text-anchor="middle" fill="#002b55" font-size="14" font-weight="900">🎵 Nghe Spotify</text>',
+            '  <rect x="240" y="50" width="165" height="32" rx="10" fill="#fef3c7" stroke="#002b55" stroke-width="2.5"/>',
+            '  <text x="322" y="71" text-anchor="middle" fill="#002b55" font-size="14" font-weight="900">🎮 Chơi Game</text>',
+            '  <rect x="240" y="90" width="165" height="32" rx="10" fill="#d1fae5" stroke="#002b55" stroke-width="2.5"/>',
+            '  <text x="322" y="111" text-anchor="middle" fill="#002b55" font-size="14" font-weight="900">💬 Nhắn Zalo/IG</text>',
+            '  <rect x="430" y="14" width="242" height="104" rx="14" fill="#ffffff" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="551" y="38" text-anchor="middle" fill="#002b55" font-size="14" font-weight="900">⏱️ Đảo lượt 45 Hz = Mượt!</text>',
+            '  <rect x="448" y="52" width="34" height="26" rx="5" fill="#38bdf8" stroke="#002b55" stroke-width="1.5"/>',
+            '  <rect x="486" y="52" width="34" height="26" rx="5" fill="#fbbf24" stroke="#002b55" stroke-width="1.5"/>',
+            '  <rect x="524" y="52" width="34" height="26" rx="5" fill="#34d399" stroke="#002b55" stroke-width="1.5"/>',
+            '  <rect x="562" y="52" width="34" height="26" rx="5" fill="#38bdf8" stroke="#002b55" stroke-width="1.5"/>',
+            '  <rect x="600" y="52" width="34" height="26" rx="5" fill="#fbbf24" stroke="#002b55" stroke-width="1.5"/>',
+            '  <text x="551" y="104" text-anchor="middle" fill="#475569" font-size="13" font-weight="800">Chia mili-giây cho mỗi app</text>',
+            '</svg>'
+          ].join(""),
+          realWorld: "Ứng dụng: Nhân Windows, iOS, Android & Cloud",
           steps: [
             "Xem chế độ 2 Hz: CPU chỉ làm được 1 app mỗi lượt",
             "Kéo max lên 45 Hz: Cả 4 app chạy mượt như song song!",
@@ -491,8 +566,21 @@
           ctaBadge: "🧭 KÈO SOLO CÙNG AI!",
           ctaTitle: "📱 QUÉT TAY — ĐẤU TRÍ CÙNG A*!",
           ctaDesc: "Tự vẽ đường xem nhân phẩm có đỉnh hơn AI không! 👉",
-          intro: "Cho hai thuật toán BFS và A* solo trực tiếp để thấy cách Google Maps & Grab né kẹt xe trong tích tắc.",
-          realWorld: "🚀 Ứng dụng: Google Maps • Grab • AI dẫn đường Game",
+          introSvg: [
+            '<svg viewBox="0 0 680 132" xmlns="http://www.w3.org/2000/svg">',
+            '  <rect x="8" y="12" width="318" height="108" rx="14" fill="#ffe4e6" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="167" y="36" text-anchor="middle" fill="#002b55" font-size="15" font-weight="900">🐢 BFS: Quét lan tràn (42 ô)</text>',
+            '  <rect x="28" y="48" width="278" height="56" rx="8" fill="#ffffff" stroke="#002b55" stroke-width="2"/>',
+            '  <circle cx="95" cy="76" r="24" fill="#fda4af" opacity="0.65"/>',
+            '  <text x="52" y="82" font-size="22">🤖</text><text x="155" y="82" font-size="20">🧱🚦</text><text x="275" y="82" font-size="22">🎯</text>',
+            '  <rect x="354" y="12" width="318" height="108" rx="14" fill="#d1fae5" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="513" y="36" text-anchor="middle" fill="#002b55" font-size="15" font-weight="900">⚡ A*: Thẳng đích né kẹt (11 ô)</text>',
+            '  <rect x="374" y="48" width="278" height="56" rx="8" fill="#ffffff" stroke="#002b55" stroke-width="2"/>',
+            '  <path d="M 412 76 L 455 58 L 570 58 L 620 76" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>',
+            '  <text x="394" y="82" font-size="22">🤖</text><text x="500" y="88" font-size="20">🧱🚦</text><text x="618" y="82" font-size="22">🎯</text>',
+            '</svg>'
+          ].join(""),
+          realWorld: "Ứng dụng: Google Maps • Grab • AI dẫn đường Game",
           steps: [
             "Vẽ tường chắn & tô vùng kẹt xe trên bản đồ",
             "Bấm ▶ Bắt đầu chạy để xem A* 'ao trình' BFS",
@@ -510,8 +598,30 @@
           ctaBadge: "💎 TEST NÃO BINARY SEARCH!",
           ctaTitle: "📱 QUÉT MÃ — PHÁ ĐẢO 7 LƯỢT!",
           ctaDesc: "Xem em có mở đúng kho báu trong 7 chìa khóa không! 👉",
-          intro: "Tìm 1 rương trong 100 rương chỉ với 7 lượt bằng bí kíp Chia Đôi (Binary Search) loại 50% sai sót mỗi bước.",
-          realWorld: "🚀 Ứng dụng: Tìm 1 người trong 8 tỷ user chỉ mất 0,01s",
+          introSvg: [
+            '<svg viewBox="0 0 680 132" xmlns="http://www.w3.org/2000/svg">',
+            '  <rect x="8" y="16" width="142" height="100" rx="14" fill="#fef3c7" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="79" y="48" text-anchor="middle" fill="#002b55" font-size="15" font-weight="900">🧰 100 Rương</text>',
+            '  <text x="79" y="76" text-anchor="middle" fill="#b45309" font-size="18" font-weight="900">[1 .. 100]</text>',
+            '  <text x="79" y="100" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">Mở giữa: #50</text>',
+            '  <path d="M 156 66 L 184 66" stroke="#002b55" stroke-width="4"/><polygon points="182,58 196,66 182,74" fill="#002b55"/>',
+            '  <rect x="200" y="16" width="142" height="100" rx="14" fill="#e0f2fe" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="271" y="48" text-anchor="middle" fill="#002b55" font-size="15" font-weight="900">✂️ Bỏ 50%</text>',
+            '  <text x="271" y="76" text-anchor="middle" fill="#0369a1" font-size="18" font-weight="900">[51 .. 100]</text>',
+            '  <text x="271" y="100" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">Mở giữa: #75</text>',
+            '  <path d="M 348 66 L 376 66" stroke="#002b55" stroke-width="4"/><polygon points="374,58 388,66 374,74" fill="#002b55"/>',
+            '  <rect x="392" y="16" width="120" height="100" rx="14" fill="#f3e8ff" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="452" y="48" text-anchor="middle" fill="#002b55" font-size="15" font-weight="900">✂️ Chia tiếp</text>',
+            '  <text x="452" y="78" text-anchor="middle" fill="#6d28d9" font-size="16" font-weight="900">25 → 12 → 6</text>',
+            '  <text x="452" y="100" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">→ 3 → 1</text>',
+            '  <path d="M 518 66 L 544 66" stroke="#002b55" stroke-width="4"/><polygon points="542,58 556,66 542,74" fill="#002b55"/>',
+            '  <rect x="560" y="16" width="112" height="100" rx="14" fill="#d1fae5" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="616" y="54" text-anchor="middle" font-size="28">💎</text>',
+            '  <text x="616" y="84" text-anchor="middle" fill="#065f46" font-size="15" font-weight="900">AUTO WIN</text>',
+            '  <text x="616" y="104" text-anchor="middle" fill="#065f46" font-size="13" font-weight="800">≤ 7 lượt!</text>',
+            '</svg>'
+          ].join(""),
+          realWorld: "Ứng dụng: Tìm 1 người trong 8 tỷ user chỉ mất 0,01s",
           steps: [
             "Mở thử 1 rương để nhận gợi ý Lớn hơn / Nhỏ hơn",
             "Bật 'Chiến thuật Chia Đôi' để tô vàng rương giữa",
@@ -529,8 +639,25 @@
           ctaBadge: "📊 ĐỌ TỐC ĐỘ QUICK SORT!",
           ctaTitle: "📱 QUÉT VÀO SÀN — ĐUA NGAY!",
           ctaDesc: "Xem Quick Sort 'lướt' & thử tài xếp 8 thanh! 👉",
-          intro: "So kè trực tiếp tốc độ sắp xếp giữa Bubble Sort và Quick Sort — bí mật đằng sau bộ lọc giá Shopee, TikTok.",
-          realWorld: "🚀 Ứng dụng: Xếp hạng triệu video TikTok & đơn Shopee",
+          introSvg: [
+            '<svg viewBox="0 0 680 132" xmlns="http://www.w3.org/2000/svg">',
+            '  <rect x="8" y="12" width="318" height="108" rx="14" fill="#ffe4e6" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="167" y="36" text-anchor="middle" fill="#002b55" font-size="15" font-weight="900">🐢 Bubble Sort (Chậm)</text>',
+            '  <rect x="65" y="68" width="28" height="40" rx="5" fill="#fb7185" stroke="#002b55" stroke-width="2"/>',
+            '  <rect x="103" y="48" width="28" height="60" rx="5" fill="#fb7185" stroke="#002b55" stroke-width="2"/>',
+            '  <rect x="141" y="78" width="28" height="30" rx="5" fill="#fb7185" stroke="#002b55" stroke-width="2"/>',
+            '  <rect x="179" y="56" width="28" height="52" rx="5" fill="#fb7185" stroke="#002b55" stroke-width="2"/>',
+            '  <rect x="217" y="64" width="28" height="44" rx="5" fill="#fb7185" stroke="#002b55" stroke-width="2"/>',
+            '  <rect x="354" y="12" width="318" height="108" rx="14" fill="#cffafe" stroke="#002b55" stroke-width="3"/>',
+            '  <text x="513" y="36" text-anchor="middle" fill="#002b55" font-size="15" font-weight="900">⚡ Quick Sort (Về đích 🏆)</text>',
+            '  <rect x="410" y="84" width="28" height="24" rx="5" fill="#10b981" stroke="#002b55" stroke-width="2"/>',
+            '  <rect x="448" y="72" width="28" height="36" rx="5" fill="#10b981" stroke="#002b55" stroke-width="2"/>',
+            '  <rect x="486" y="60" width="28" height="48" rx="5" fill="#10b981" stroke="#002b55" stroke-width="2"/>',
+            '  <rect x="524" y="50" width="28" height="58" rx="5" fill="#10b981" stroke="#002b55" stroke-width="2"/>',
+            '  <rect x="562" y="42" width="28" height="66" rx="5" fill="#10b981" stroke="#002b55" stroke-width="2"/>',
+            '</svg>'
+          ].join(""),
+          realWorld: "Ứng dụng: Xếp hạng triệu video TikTok & đơn Shopee",
           steps: [
             "Bấm ▶ Bắt đầu đua xem Quick Sort về đích trước",
             "Xáo trộn mảng mới & tăng tốc để kiểm chứng",
@@ -587,7 +714,7 @@
             '    </section>',
             '    <section class="poster-section">',
             '      <h2 class="section-head">👀 CÓ GÌ HOT Ở TRẠM NÀY?</h2>',
-            '      <p class="intro-text">' + p.intro + "</p>",
+            '      <div class="visual-diagram">' + p.introSvg + "</div>",
             '      <div class="real-world-box">🚀 <strong>' + p.realWorld + "</strong></div>",
             '    </section>',
             '    <section class="poster-section">',

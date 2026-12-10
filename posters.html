@@ -204,9 +204,9 @@
     }
 
     .poster-title {
-      margin: 2.5mm 0 1.5mm;
-      font-size: 25.5pt;
-      line-height: 1.13;
+      margin: 2mm 0 1.2mm;
+      font-size: 24.5pt;
+      line-height: 1.12;
       font-weight: 900;
       color: #002b55;
     }
@@ -227,8 +227,8 @@
       background: #ffffff;
       border: 2.5px solid #002b55;
       border-radius: 15px;
-      padding: 3.5mm 4.8mm;
-      margin-top: 3.2mm;
+      padding: 3mm 4.5mm;
+      margin-top: 2.6mm;
       box-shadow: 4px 4px 0 #002b55;
     }
 
@@ -305,31 +305,45 @@
     }
 
     .poster-footer {
-      margin-top: 3.2mm;
+      margin-top: 2.8mm;
       background: var(--pop-color, #38bdf8);
       color: #002b55;
-      border-radius: 15px;
-      padding: 3.2mm 4.8mm;
+      border-radius: 16px;
+      padding: 3.2mm 4.5mm;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 4.5mm;
       border: 2.5px solid #002b55;
-      box-shadow: 4px 4px 0 #002b55;
+      box-shadow: 5px 5px 0 #002b55;
+    }
+
+    .cta-badge {
+      display: inline-block;
+      background: #facc15;
+      color: #0f172a;
+      border: 2px solid #002b55;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 9.2pt;
+      font-weight: 900;
+      margin-bottom: 1.5mm;
+      box-shadow: 2px 2px 0 #002b55;
     }
 
     .footer-info h3 {
       margin: 0 0 1mm;
-      font-size: 14pt;
+      font-size: 15.2pt;
+      line-height: 1.16;
       font-weight: 900;
       color: #002b55;
     }
 
     .footer-info p {
-      margin: 0 0 1.8mm;
-      font-size: 10.5pt;
+      margin: 0 0 2mm;
+      font-size: 10.6pt;
       color: #0f172a;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.32;
     }
 
@@ -339,20 +353,38 @@
       color: #002b55;
       border: 1.5px solid #002b55;
       font-family: Consolas, monospace;
-      font-size: 9.4pt;
+      font-size: 9.2pt;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 7px;
       word-break: break-all;
     }
 
-    .qr-slot {
+    .qr-wrap {
       flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .qr-slot {
       padding: 5px;
       border: 2.5px solid #002b55;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #ffffff;
       line-height: 0;
+      box-shadow: 3px 3px 0 #002b55;
+    }
+
+    .qr-scan-label {
+      font-size: 8.5pt;
+      font-weight: 900;
+      background: #002b55;
+      color: #facc15;
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
     }
 
     @media print {
@@ -403,6 +435,9 @@
           tagline: "Đừng tưởng bấm phát là ra liền — bên trong đang chạy deadline cực gắt đó!",
           popColor: "#a78bfa",
           popSoft: "#f3e8ff",
+          ctaBadge: "🔥 CHƠI LÀ MÊ — KHÔNG CẦN CODE!",
+          ctaTitle: "📱 QUÉT MÃ LIỀN — SOI NÃO CPU NGAY!",
+          ctaDesc: "Mở Camera hoặc Zalo quét cái rẹt để xem CPU 'gánh team' cực cháy — không thử là hơi bị tiếc đó nha! 👉",
           intro: "Mỗi khi em bấm một phím hay tung skill trong game, cả một 'nhà máy' gồm RAM, đường cao tốc Bus và xưởng tính toán ALU bật/tắt hàng tỷ công tắc trong chớp mắt! Vào đây tua chậm để xem tận mắt từng dòng dữ liệu chạy qua bộ não máy tính.",
           realWorld: "Ngành KHMT làm gì? Thiết kế vi mạch, chip AI, lập trình nhúng & tối ưu hiệu năng phần cứng!",
           steps: [
@@ -419,6 +454,9 @@
           tagline: "Máy tính mù chữ nhưng lại cân cả ảnh selfie, filter TikTok lẫn tên của em!",
           popColor: "#38bdf8",
           popSoft: "#e0f2fe",
+          ctaBadge: "⚡ FLEX TÀI VẼ PIXEL CỰC CHẤT!",
+          ctaTitle: "📱 QUÉT NGAY KẺO LỠ — MIX MÀU 0 & 1!",
+          ctaDesc: "Rút điện thoại quét liền tay để vẽ Pixel Art & biến tên mình thành đèn LED cực 'slay'! 👉",
           intro: "Sự thật chấn động: Điện thoại của em không hề hiểu chữ A hay màu hồng là gì — nó chỉ hiểu hai trạng thái Tắt (0) và Bật (1). Trạm này cho em tự tay gạt công tắc 0/1 để vẽ Pixel Art, biến tên mình thành dãy đèn LED và pha filter màu 24-bit.",
           realWorld: "Ngành KHMT làm gì? Xử lý ảnh, đồ họa 3D, nén video 4K & truyền dữ liệu siêu tốc trên Internet!",
           steps: [
@@ -435,6 +473,9 @@
           tagline: "Chỉ có 1 nhân CPU mà vừa nghe nhạc, vừa cày game, vừa nhắn tin mượt như sunsilk?",
           popColor: "#fb7185",
           popSoft: "#ffe4e6",
+          ctaBadge: "🧋 THỬ LÀM ĐẦU BẾP CPU NGAY!",
+          ctaTitle: "📱 QUÉT MÃ THỬ LIỀN — KÉO TỐC ĐỘ MAX!",
+          ctaDesc: "Quét cái rẹt để bắt quả tang CPU 'chạy show' 4 app cùng lúc — chơi mượt khỏi bàn! 👉",
           intro: "CPU chẳng khác nào một anh đầu bếp quầy trà sữa siêu tốc: cùng lúc nhận 4 đơn (Spotify, Game, Zalo/IG, Xuất Clip TikTok) nhưng chỉ làm từng đơn trong tích tắc rồi đảo tay liên tục, tạo ra 'ảo giác' mọi app đang chạy song song!",
           realWorld: "Ngành KHMT làm gì? Xây dựng nhân Hệ điều hành (Windows, iOS, Android) & hệ thống Cloud triệu người dùng!",
           steps: [
@@ -451,6 +492,9 @@
           tagline: "Đặt tường, tạo kẹt xe rồi xem AI 'ao trình' tìm đường ngắn nhất!",
           popColor: "#34d399",
           popSoft: "#d1fae5",
+          ctaBadge: "🧭 KÈO SOLO CÙNG AI — DÁM THỬ KHÔNG?",
+          ctaTitle: "📱 QUÉT LIỀN TAY — ĐẤU TRÍ CÙNG A*!",
+          ctaDesc: "Đừng để AI 'ao trình' mình! Quét mã ngay để tự vẽ đường và xem ai lách kẹt xe đỉnh hơn! 👉",
           intro: "Tại sao Grab hay Google Maps biết chỗ nào đang kẹt xe để né trước cả khi em tới? Vào đường đua này để cho hai thuật toán BFS / Dijkstra và A* (A-Star) solo trực tiếp trên bản đồ do chính tay em thiết kế!",
           realWorld: "Ngành KHMT làm gì? Bản đồ số, điều phối tài xế công nghệ, robot tự hành & AI dẫn đường trong Game!",
           steps: [
@@ -467,6 +511,9 @@
           tagline: "Không cần độ nhân phẩm — dùng thuật toán Chia Đôi để phá đảo trong 7 lượt!",
           popColor: "#fbbf24",
           popSoft: "#fef3c7",
+          ctaBadge: "💎 TEST NHÂN PHẨM HAY DÙNG NÃO?",
+          ctaTitle: "📱 QUÉT MÃ PHÁ ĐẢO — 7 LƯỢT AUTO WIN!",
+          ctaDesc: "Mở Camera quét ngay xem em có phá khóa 100 rương trong 7 lượt không nhé — bao cuốn! 👉",
           intro: "Tìm 1 rương kho báu trong 100 rương mà chỉ cho 7 chìa khóa — nghe vô lý nhưng cực thuyết phục! Với thuật toán Tìm kiếm nhị phân (Binary Search), mỗi lần em chọn đúng rương chính giữa là bay màu ngay 50% rương sai!",
           realWorld: "Ngành KHMT làm gì? Cách Google, TikTok, Facebook tìm đúng 1 người trong 8 tỷ người chỉ mất 0,01 giây!",
           steps: [
@@ -483,6 +530,9 @@
           tagline: "Cùng một đống số lộn xộn mà một bên chạy rùa bò, một bên lướt như tia chớp!",
           popColor: "#22d3ee",
           popSoft: "#cffafe",
+          ctaBadge: "📊 ĐỌ TỐC ĐỘ CÙNG QUICK SORT!",
+          ctaTitle: "📱 QUÉT MÃ VÀO SÀN — ĐUA SẮP XẾP NGAY!",
+          ctaDesc: "Quét cái rẹt để xem Quick Sort 'lướt' nhanh cỡ nào và thử tài xếp 8 thanh siêu tốc! 👉",
           intro: "Khi em lướt Shopee lọc 'giá từ thấp đến cao' trong hàng triệu sản phẩm, phía sau là cả một cuộc đua thuật toán! Vào đấu trường xem Bubble Sort (so từng cặp) đọ tốc độ cùng Quick Sort (chia để trị) xem ai về đích trước!",
           realWorld: "Ngành KHMT làm gì? Xử lý dữ liệu lớn cho Shopee, TikTok, YouTube xếp hạng triệu video theo thời gian thực!",
           steps: [
@@ -554,11 +604,15 @@
             '  </div>',
             '  <footer class="poster-footer">',
             '    <div class="footer-info">',
-            '      <h3>📱 QUÉT MÃ QR — CHƠI NGAY TRÊN ĐIỆN THOẠI!</h3>',
-            '      <p>Mở Camera hoặc Zalo quét mã để trải nghiệm trực tiếp cùng Bộ môn Khoa học Máy tính nhé!</p>',
+            '      <span class="cta-badge">' + p.ctaBadge + "</span>",
+            '      <h3>' + p.ctaTitle + "</h3>",
+            '      <p>' + p.ctaDesc + "</p>",
             '      <span class="footer-url">' + qrUrl + "</span>",
             '    </div>',
-            '    <div class="qr-slot" id="poster-qr-' + i + '"></div>',
+            '    <div class="qr-wrap">',
+            '      <div class="qr-slot" id="poster-qr-' + i + '"></div>',
+            '      <span class="qr-scan-label">SCAN ME! ⚡</span>',
+            '    </div>',
             '  </footer>',
             '</article>'
           ].join("");
@@ -567,7 +621,7 @@
         list.forEach(function (_, i) {
           var slot = document.getElementById("poster-qr-" + i);
           if (slot && window.StemQR && typeof window.StemQR.renderToContainer === "function") {
-            window.StemQR.renderToContainer(slot, qrUrl, 106, "#002b55", "#ffffff");
+            window.StemQR.renderToContainer(slot, qrUrl, 134, "#002b55", "#ffffff");
           }
         });
       }

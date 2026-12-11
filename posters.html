@@ -431,6 +431,7 @@
       var POSTERS = [
         {
           group: "sys",
+          moduleKey: "sys_cpu",
           category: "HỆ THỐNG MÁY TÍNH • 01",
           vibe: "⚡ POV: NÃO CPU",
           title: "X-Quang CPU: Xem Chip 'Gánh Team'!",
@@ -473,6 +474,7 @@
         },
         {
           group: "sys",
+          moduleKey: "sys_binary",
           category: "HỆ THỐNG MÁY TÍNH • 02",
           vibe: "🤯 0 & 1 CỰC CHẤT",
           title: "0 & 1 Mà 'Flex' Ra 16,7 Triệu Màu?!",
@@ -515,6 +517,7 @@
         },
         {
           group: "sys",
+          moduleKey: "sys_os",
           category: "HỆ THỐNG MÁY TÍNH • 03",
           vibe: "🧋 CHILL + CÀY GAME",
           title: "1 Đầu Bếp Cân 4 Bàn: Đa Nhiệm CPU!",
@@ -557,6 +560,7 @@
         },
         {
           group: "algo",
+          moduleKey: "algo_path",
           category: "TRÒ CHƠI THUẬT TOÁN • 04",
           vibe: "🧭 LÁCH KẸT XE",
           title: "Shipper Hệ A*: Né Kẹt Xe Khét Lẹt!",
@@ -589,6 +593,7 @@
         },
         {
           group: "algo",
+          moduleKey: "algo_binary",
           category: "TRÒ CHƠI THUẬT TOÁN • 05",
           vibe: "💎 ĐOÁN MÒ LÀ 'XU'",
           title: "100 Rương • 7 Chìa: Auto Win 100%!",
@@ -630,6 +635,7 @@
         },
         {
           group: "algo",
+          moduleKey: "algo_sort",
           category: "TRÒ CHƠI THUẬT TOÁN • 06",
           vibe: "📊 AI AO TRÌNH?",
           title: "Đấu Trường Sắp Xếp: Siêu Tốc Độ!",
@@ -670,9 +676,16 @@
       var filterEl = document.getElementById("poster-filter");
       var urlInput = document.getElementById("qr-url-input");
 
+      function buildPosterUrl(base, modKey) {
+        var cleanBase = (base || "").trim() || "https://thanhnhan2211.github.io/STEM_Lab_KHMT/";
+        cleanBase = cleanBase.replace(/[?&]game=[^&]*/g, "").replace(/[?&]+$/, "");
+        var sep = cleanBase.indexOf("?") === -1 ? "?" : "&";
+        return cleanBase + sep + "game=" + encodeURIComponent(modKey);
+      }
+
       function renderPosters() {
         var filterVal = filterEl.value;
-        var qrUrl = (urlInput.value || "").trim() || "https://thanhnhan2211.github.io/STEM_Lab_KHMT/";
+        var baseUrl = (urlInput.value || "").trim() || "https://thanhnhan2211.github.io/STEM_Lab_KHMT/";
 
         var list = POSTERS.filter(function (p, idx) {
           if (filterVal === "all") return true;
@@ -681,6 +694,7 @@
         });
 
         container.innerHTML = list.map(function (p, i) {
+          var qrUrl = buildPosterUrl(baseUrl, p.moduleKey);
           var stepsHtml = p.steps.map(function (stText, sIdx) {
             return (
               '<div class="step-item">' +
@@ -738,8 +752,9 @@
           ].join("");
         }).join("");
 
-        list.forEach(function (_, i) {
+        list.forEach(function (p, i) {
           var slot = document.getElementById("poster-qr-" + i);
+          var qrUrl = buildPosterUrl(baseUrl, p.moduleKey);
           if (slot && window.StemQR && typeof window.StemQR.renderToContainer === "function") {
             window.StemQR.renderToContainer(slot, qrUrl, 174, "#002b55", "#ffffff");
           }

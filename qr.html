@@ -113,6 +113,15 @@
     </div>
     <h1>GIẢI MÃ BỘ NÃO MÁY TÍNH</h1>
     <p class="sub">Quét mã QR để trải nghiệm ngay trên điện thoại!</p>
+    <select id="qr-game-select" style="width:100%;margin-bottom:12px;padding:8px 10px;border-radius:10px;border:1.5px solid #cbd5e1;font-family:inherit;font-size:0.88rem;font-weight:700;color:#002b55;background:#f8fafc;cursor:pointer;">
+      <option value="">🌐 Trang chủ mặc định (Tất cả)</option>
+      <option value="sys_cpu">⚡ 1. X-Quang CPU &amp; Cổng Logic</option>
+      <option value="sys_binary">💡 2. Từ 0 &amp; 1 Đến Ảnh &amp; Màu</option>
+      <option value="sys_os">🧋 3. Quầy Trà Sữa Đa Nhiệm (OS)</option>
+      <option value="algo_path">🧭 4. Đua Tìm Đường (A* vs BFS)</option>
+      <option value="algo_binary">💎 5. 100 Rương Kho Báu (Binary Search)</option>
+      <option value="algo_sort">📊 6. Đấu Trường Sắp Xếp (Sorting)</option>
+    </select>
     <div class="qr-box">
       <canvas id="qr-canvas" width="240" height="240"></canvas>
     </div>
@@ -128,32 +137,45 @@
   <script src="js/qr.js"></script>
   <script>
     (function () {
-      var targetUrl = "https://thanhnhan2211.github.io/STEM_Lab_KHMT/";
+      var baseUrl = "https://thanhnhan2211.github.io/STEM_Lab_KHMT/";
       var canvas = document.getElementById("qr-canvas");
-      if (window.StemQR && typeof window.StemQR.generateMatrix === "function") {
-        var matrix = window.StemQR.generateMatrix(targetUrl);
-        var n = matrix.length;
-        var quiet = 3;
-        var total = n + quiet * 2;
-        var scale = Math.floor(320 / total);
-        var size = total * scale;
-        canvas.width = size;
-        canvas.height = size;
-        var ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, size, size);
-        ctx.fillStyle = "#002b55";
-        for (var r = 0; r < n; r++) {
-          for (var c = 0; c < n; c++) {
-            if (matrix[r][c]) {
-              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+      var urlText = document.getElementById("qr-url-text");
+      var selectEl = document.getElementById("qr-game-select");
+
+      function renderQR() {
+        var gameKey = selectEl.value;
+        var targetUrl = gameKey ? (baseUrl + "?game=" + gameKey) : baseUrl;
+        urlText.textContent = targetUrl;
+        if (window.StemQR && typeof window.StemQR.generateMatrix === "function") {
+          var matrix = window.StemQR.generateMatrix(targetUrl);
+          var n = matrix.length;
+          var quiet = 3;
+          var total = n + quiet * 2;
+          var scale = Math.floor(320 / total);
+          var size = total * scale;
+          canvas.width = size;
+          canvas.height = size;
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, size, size);
+          ctx.fillStyle = "#002b55";
+          for (var r = 0; r < n; r++) {
+            for (var c = 0; c < n; c++) {
+              if (matrix[r][c]) {
+                ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+              }
             }
           }
         }
       }
+
+      selectEl.addEventListener("change", renderQR);
+      renderQR();
+
       document.getElementById("btn-download-qr").addEventListener("click", function () {
+        var gameKey = selectEl.value;
         var a = document.createElement("a");
-        a.download = "QR_STEM_Lab_KHMT.png";
+        a.download = gameKey ? ("QR_STEM_Lab_" + gameKey + ".png") : "QR_STEM_Lab_KHMT.png";
         a.href = canvas.toDataURL("image/png");
         a.click();
       });

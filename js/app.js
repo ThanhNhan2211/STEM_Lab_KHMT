@@ -199,6 +199,13 @@
         }
       }
       state.activeModule = modKey;
+      try {
+        if (global.history && typeof global.history.replaceState === "function" && global.location.protocol !== "file:") {
+          const urlObj = new URL(global.location.href);
+          urlObj.searchParams.set("game", modKey);
+          global.history.replaceState(null, "", urlObj.toString());
+        }
+      } catch (e) {}
     }
 
     function activatePillar(pillarKey) {
@@ -271,7 +278,33 @@
       }
     });
 
-    // Khởi động mặc định vào Mô phỏng Hệ thống Máy tính — X-Quang CPU
-    activatePillar("sys");
+    // Hỗ trợ mở thẳng từng game qua link QR (?game=sys_cpu | sys_binary | sys_os | algo_path | algo_binary | algo_sort)
+    const MODULE_TO_PILLAR = {
+      sys_cpu: "sys",
+      sys_binary: "sys",
+      sys_os: "sys",
+      algo_path: "algo",
+      algo_binary: "algo",
+      algo_sort: "algo"
+    };
+
+    const initialGame = (function () {
+      try {
+        const params = new URLSearchParams(global.location.search || "");
+        const g = params.get("game") || (global.location.hash || "").replace(/^#/, "");
+        return MODULE_TO_PILLAR[g] ? g : null;
+      } catch (e) {
+        return null;
+      }
+    })();
+
+    if (initialGame) {
+      const targetPillar = MODULE_TO_PILLAR[initialGame];
+      state.selectedByPillar[targetPillar] = initialGame;
+      activatePillar(targetPillar);
+    } else {
+      // Khởi động mặc định vào Mô phỏng Hệ thống Máy tính — X-Quang CPU
+      activatePillar("sys");
+    }
   });
 })(window);
